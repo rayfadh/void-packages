@@ -1,0 +1,2 @@
+rm -f /usr/share/wordlists/nmap.lst /usr/share/wordlists/seclists \
+	/usr/share/wordlists/john.lst /usr/share/wordlists/sqlmap.txt

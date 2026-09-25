@@ -1,0 +1,17 @@
+# Template file for 'wordlists'
+pkgname=wordlists
+version=2026.2.0
+revision=1
+build_style=fetch
+short_desc="Contains the rockyou wordlist"
+maintainer="rayfadh <rayfadh@duck.com>"
+license="Public Domain"
+homepage="https://www.kali.org"
+depends="unzip"
+distfiles="https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt"
+checksum=<from ./xbps-src xgensum -i -f wordlists>
+
+do_install() {
+	vmkdir usr/share/wordlists
+	vinstall rockyou.txt 644 usr/share/wordlists
+}

@@ -1,0 +1,16 @@
+if [ "${ACTION}" = "post" ]; then
+	for spec in \
+		"/usr/share/nmap/nselib/data/passwords.lst:nmap.lst" \
+		"/usr/share/seclists:seclists" \
+		"/usr/share/john/password.lst:john.lst"; do
+		target=${spec%%:*}; link=/usr/share/wordlists/${spec##*:}
+		rm -f "$link"
+		[ -e "$target" ] && ln -sf "$target" "$link"
+	done
+	if [ -e /usr/libexec/sqlmap/data/txt/wordlist.tx_ ]; then
+		unzip -p /usr/libexec/sqlmap/data/txt/wordlist.tx_ \
+			> /usr/share/wordlists/sqlmap.txt
+	else
+		rm -f /usr/share/wordlists/sqlmap.txt
+	fi
+fi
