@@ -1,0 +1,19 @@
+# Template file for 'todo.txt-cli'
+pkgname=todo.txt-cli
+version=2.15.0
+revision=1
+depends="bash"
+short_desc="Simple and extensible shell script for managing your todo.txt file"
+maintainer="rayfadh <rayfadh@duck.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/todotxt/todo.txt-cli"
+changelog="https://raw.githubusercontent.com/todotxt/todo.txt-cli/master/CHANGELOG.md"
+distfiles="https://github.com/todotxt/todo.txt-cli/releases/download/v${version}/todo.txt_cli-${version}.tar.gz"
+checksum=f7b5da8e5c43cfc217efd62b874a7ab2a4b4d9db7c3567a1bdb54c807201ece2
+conf_files="/etc/todo/config"
+
+do_install() {
+	vbin todo.sh
+	vcompletion todo_completion bash todo.sh
+	vinstall todo.cfg 644 etc/todo config
+}
