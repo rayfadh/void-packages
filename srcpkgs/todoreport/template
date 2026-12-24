@@ -1,0 +1,35 @@
+# Template file for 'todoreport'
+pkgname=todoreport
+version=0.5.0
+revision=1
+# Racket is only available for these architectures.
+archs="aarch64* armv6* armv7* i686* x86_64*"
+hostmakedepends="racket"
+depends="racket"
+short_desc="Report generator for todo.txt files"
+maintainer="rayfadh <rayfadh@duck.com>"
+license="MIT"
+homepage="https://sr.ht/~sschwarzer/todo-txt/"
+distfiles="https://git.sr.ht/~sschwarzer/todo-txt/archive/v${version}.tar.gz"
+checksum=dc8c03f5acea07283a189d20ab7cceefd60eb102d304741d7be25776cb069cb2
+nocross="raco exe produces host-architecture binaries"
+# Test submodules require al2-test-runner, which is not packaged.
+make_check=no
+
+post_patch() {
+	# Test submodules require al2-test-runner, which is not packaged.
+	vsed -i -e 's/^(module+ test/#;(module+ test/' \
+		file/todo-txt/private/task.rkt \
+		file/todo-txt/private/task-group.rkt \
+		file/todoreport/private/cli.rkt
+}
+
+do_build() {
+	raco exe -o todoreport file/todoreport.rkt
+}
+
+do_install() {
+	vbin todoreport
+	vdoc README.md
+	vlicense LICENSE
+}
